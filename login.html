@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A7M STORE Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:#000;
+  color:#fff;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+body::before{
+  content:'';
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:#00ffff;
+  filter:blur(180px);
+  left:-150px;
+  top:50px;
+  opacity:.5;
+}
+
+body::after{
+  content:'';
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:#ff00aa;
+  filter:blur(180px);
+  right:-100px;
+  bottom:0;
+  opacity:.4;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 60px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+  font-size:32px;
+  font-weight:bold;
+  color:#00ffff;
+  text-shadow:0 0 20px #00ffff;
+}
+
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:85vh;
+}
+
+.login-box{
+  width:400px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(20px);
+  padding:35px;
+  border-radius:25px;
+  box-shadow:0 0 30px rgba(0,255,255,.15);
+  z-index:2;
+}
+
+.login-box h2{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:35px;
+}
+
+.login-box span{
+  color:#00ffff;
+  text-shadow:0 0 15px #00ffff;
+}
+
+input{
+  width:100%;
+  padding:15px;
+  margin:12px 0;
+  border:none;
+  outline:none;
+  border-radius:12px;
+  background:rgba(255,255,255,.08);
+  color:white;
+  font-size:16px;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  border:none;
+  border-radius:14px;
+  background:#00e5e5;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  box-shadow:0 0 20px #00ffff;
+}
+
+.register-link{
+  text-align:center;
+  margin-top:20px;
+}
+
+.register-link a{
+  color:#00ffff;
+  text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">A7M STORE</div>
+</nav>
+
+<div class="container">
+  <div class="login-box">
+    <h2><span>A7M STORE</span> Login</h2>
+    <form action="/login" method="POST">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="register-link">
+      <p>Don't have an account? <a href="/register">Register</a></p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

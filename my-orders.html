@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders - A7M Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0b0b;color:#fff;min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;padding:25px 50px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo{font-size:30px;font-weight:bold;color:#00ffff;text-shadow:0 0 15px #00ffff}
+.back-btn{padding:12px 20px;background:#00ffff;color:#000;text-decoration:none;border-radius:12px;font-weight:bold;box-shadow:0 0 15px #00ffff}
+.container{width:90%;margin:40px auto}
+.title{text-align:center;font-size:38px;margin-bottom:30px;color:#00ffff}
+.orders-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.order-card{background:rgba(255,255,255,.05);padding:25px;border-radius:20px;backdrop-filter:blur(15px);box-shadow:0 0 20px rgba(0,255,255,.08)}
+.order-card h2{margin-bottom:15px;color:#00ffff}
+.order-card p{margin:8px 0;color:#ddd}
+.total{font-size:22px;color:#00ffff;margin-top:15px}
+.status{margin-top:10px;padding:10px;border-radius:10px;background:rgba(0,255,255,.1);font-weight:bold}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">A7M Store</div>
+<a href="/products" class="back-btn">Back To Store</a>
+</nav>
+
+<div class="container">
+<h1 class="title">My Orders</h1>
+
+<div class="orders-grid">
+{{ORDERS}}
+</div>
+</div>
+</body>
+</html>

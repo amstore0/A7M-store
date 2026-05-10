@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A7M Store Admin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0b0b;color:#fff;min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;padding:25px 50px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo{font-size:30px;font-weight:bold;color:#00ffff;text-shadow:0 0 15px #00ffff}
+.logout{padding:10px 18px;background:#00ffff;color:#000;text-decoration:none;border-radius:10px;font-weight:bold}
+.container{width:90%;margin:40px auto}
+.title{text-align:center;font-size:38px;margin-bottom:30px}
+.form-box{background:rgba(255,255,255,.05);padding:25px;border-radius:20px;backdrop-filter:blur(15px);margin-bottom:40px}
+.form-box input,.form-box button{width:100%;padding:14px;margin:10px 0;border:none;border-radius:12px}
+.form-box button{background:#00ffff;font-weight:bold;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:rgba(255,255,255,.05);padding:20px;border-radius:20px;text-align:center}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:15px;margin-bottom:15px}
+.delete-btn{display:inline-block;margin-top:15px;padding:10px 18px;background:red;color:#fff;text-decoration:none;border-radius:10px}
+.price{color:#00ffff;font-size:22px;margin:10px 0}
+.orders-btn{
+    padding:12px 20px;
+    background:#00ffff;
+    color:black;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+    box-shadow:0 0 15px #00ffff;
+}
+
+.orders-btn:hover{
+    opacity:0.9;
+}
+</style>
+</head>
+<body>
+<nav>
+    <div class="logo">A7M Admin</div>
+    <a href="/orders" class="orders-btn">Orders</a>
+</nav>
+
+<div class="container">
+<h1 class="title">Admin Dashboard</h1>
+
+<div class="form-box">
+<form action="/add-product" method="POST" enctype="multipart/form-data">
+
+    <input name="name" placeholder="Product Name">
+
+    <input name="price" placeholder="Price">
+
+    <input type="file" name="image">
+
+    <input name="description" placeholder="Description">
+
+    <input name="category" placeholder="Category">
+
+    <button>Add Product</button>
+
+</form>
+</div>
+
+<div class="products">
+{{PRODUCTS}}
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A7M STORE - Welcome</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+body{
+  background:#0a0a0a;
+  min-height:100vh;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.background-glow::before,
+.background-glow::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  filter:blur(140px);
+}
+
+.background-glow::before{
+  width:350px;
+  height:350px;
+  background:#00ffff;
+  top:10%;
+  left:10%;
+}
+
+.background-glow::after{
+  width:300px;
+  height:300px;
+  background:#ff00aa;
+  bottom:10%;
+  right:10%;
+}
+
+.welcome-container{
+  position:relative;
+  z-index:2;
+  width:600px;
+  padding:50px;
+  text-align:center;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:30px;
+  box-shadow:0 0 40px rgba(0,255,255,0.15);
+}
+
+.logo{
+  font-size:42px;
+  font-weight:bold;
+  margin-bottom:20px;
+  color:#00ffff;
+  text-shadow:0 0 20px #00ffff;
+}
+
+h1{
+  font-size:38px;
+  margin-bottom:20px;
+}
+
+h1 span{
+  color:#00ffff;
+}
+
+p{
+  font-size:20px;
+  opacity:.9;
+  margin-bottom:35px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.buttons a{
+  text-decoration:none;
+  padding:14px 30px;
+  border-radius:15px;
+  font-size:16px;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.products-btn{
+  background:#00ffff;
+  color:black;
+}
+
+.logout-btn{
+  background:#ff4d4d;
+  color:white;
+}
+
+.buttons a:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+</style>
+</head>
+<body>
+<div class="background-glow"></div>
+
+<div class="welcome-container">
+  <div class="logo">A7M STORE</div>
+  <h1>Welcome <span>{{EMAIL}}</span></h1>
+  <p>أهلاً بك في متجرنا. يمكنك الآن استعراض المنتجات أو تسجيل الخروج.</p>
+
+  <div class="buttons">
+    <a href="/products" class="products-btn">Products</a>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A7M STORE Products</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0b0b0b;
+    color:white;
+    min-height:100vh;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 50px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#00ffff;
+    text-shadow:0 0 15px #00ffff;
+}
+
+.nav-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.cart-btn{
+    padding:12px 20px;
+    background:#00ffff;
+    color:black;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+    box-shadow:0 0 15px #00ffff;
+}
+
+.cart-btn:hover{
+    opacity:.9;
+}
+
+.search-box{
+    width:90%;
+    margin:30px auto;
+}
+
+.search-form{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    background:rgba(255,255,255,.05);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+}
+
+.search-form input{
+    width:320px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    outline:none;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:16px;
+}
+
+.search-form input::placeholder{
+    color:#ccc;
+}
+
+.search-form select{
+    padding:15px 20px;
+    border:1px solid rgba(0,255,255,.3);
+    border-radius:15px;
+    outline:none;
+    background:rgba(255,255,255,.08);
+    color:#00ffff;
+    font-size:16px;
+    min-width:190px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 15px rgba(0,255,255,.15);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.search-form select:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 20px rgba(0,255,255,.25);
+}
+
+.search-form select option{
+    background:#111;
+    color:white;
+}
+
+.search-form button{
+    padding:15px 25px;
+    background:#00ffff;
+    color:black;
+    border:none;
+    border-radius:15px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 15px #00ffff;
+}
+
+.products{
+    width:90%;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    text-align:center;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:10px;
+    color:#ccc;
+}
+
+.price{
+    color:#00ffff;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.rating-box{
+    background:rgba(255,255,255,.08);
+    padding:10px;
+    border-radius:12px;
+    margin-bottom:15px;
+    color:#ffd700;
+    font-size:18px;
+}
+
+.buy-btn{
+    display:inline-block;
+    padding:12px 20px;
+    background:#00ffff;
+    color:black;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+.wishlist-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:12px 20px;
+    background:#ff2d75;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+.review-form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:15px;
+}
+
+.review-input,
+.rating-input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    background:rgba(255,255,255,.08);
+    color:white;
+    font-size:15px;
+}
+
+.review-input::placeholder,
+.rating-input::placeholder{
+    color:#aaa;
+}
+
+.review-btn{
+    padding:12px;
+    background:#00ffff;
+    color:black;
+    border:none;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(0,255,255,.2);
+}
+
+.review-btn:hover{
+    opacity:.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">A7M Store</div>
+
+    <div class="nav-buttons">
+        <a href="/cart" class="cart-btn">Cart</a>
+        <a href="/wishlist" class="cart-btn">Wishlist</a>
+        <a href="/my-orders" class="cart-btn">My Orders</a>
+    </div>
+</nav>
+
+<div class="search-box">
+    <form action="/products" method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+        >
+
+        <select name="category">
+    <option value="">All Categories</option>
+    <option value="Scripts">Scripts</option>
+    <option value="Free">Free</option>
+    <option value="Offers">Offers</option>
+    <option value="Accounts">Accounts</option>
+</select>
+
+        <select name="price">
+            <option value="">All Prices</option>
+            <option value="under100">Under $100</option>
+            <option value="100to500">$100 - $200</option>
+            <option value="over500">Over $200</option>
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+</div>
+
+<div class="products">
+    {{PRODUCTS}}
+</div>
+
+</body>
+</html>
